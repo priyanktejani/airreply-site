@@ -1,150 +1,214 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AirReply: your phone's notifications on every device</title>
-  <meta name="description" content="AirReply mirrors your Android phone's notifications to your tablet or second phone and lets you reply from there. End-to-end encrypted, no account.">
+  <meta name="description" content="AirReply mirrors your Android phone's notifications to your tablet or second phone and lets you reply from there. End-to-end encrypted, no account, nothing stored on a server.">
+  <link rel="canonical" href="https://priyanktejani.github.io/airreply-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AirReply">
   <meta property="og:title" content="AirReply: your phone's notifications on every device">
   <meta property="og:description" content="Mirror your phone's notifications to your tablet and reply from any device. End-to-end encrypted.">
-  <meta property="og:image" content="assets/og-image.jpg">
-  <meta name="theme-color" content="#0A0E14">
+  <meta property="og:url" content="https://priyanktejani.github.io/airreply-site/">
+  <meta property="og:image" content="https://priyanktejani.github.io/airreply-site/assets/og-image.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0e14">
   <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="assets/styles.css?v=6">
+  <link rel="preload" href="assets/fonts/Geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v=7">
+  <script src="assets/site.js?v=1" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AirReply",
+    "operatingSystem": "Android 8.0 or later",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Mirrors your Android phone's notifications to your tablet or second phone, end-to-end encrypted, and lets you reply from there.",
+    "url": "https://priyanktejani.github.io/airreply-site/",
+    "image": "https://priyanktejani.github.io/airreply-site/assets/icon-192.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
-  <header class="bar">
+  <!-- Icons, used below as <svg class="i"><use href="#i-name"/></svg> -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-user-off" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M3 3l18 18"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 17h2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
+      <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Site header: keep in step with privacy.html and 404.html -->
+  <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./"><img src="assets/logo.png" alt="">AirReply</a>
-      <nav>
-        <a class="hide-sm" href="#features">Features</a>
-        <a class="hide-sm" href="#safety">Security</a>
-        <a class="hide-sm" href="#demo">Demo</a>
-        <a class="hide-sm" href="#how">How it works</a>
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="30" height="30">AirReply</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg class="i i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="i i-shut" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="./#features">Features</a>
+        <a href="./#safety">Security</a>
+        <a href="./#demo">Demo</a>
+        <a href="./#how">How it works</a>
         <a href="privacy.html">Privacy</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <div class="hero">
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <div>
-          <span class="eyebrow">End-to-end encrypted · Android</span>
-          <h1>Your phone's notifications, on every device.</h1>
+        <div class="hero-copy">
+          <p class="eyebrow">End-to-end encrypted · Android</p>
+          <h1 id="hero-title">Your phone's notifications, on every device.</h1>
           <p class="lead">Your phone is charging in the other room and a message comes in. With AirReply it shows up on your tablet right away, and you can reply from there.</p>
           <div class="cta">
-            <span class="btn primary" aria-disabled="true">Google Play <span class="soon">coming soon</span></span>
-            <a class="btn ghost" href="#how">How it works</a>
+            <span class="btn btn-primary" aria-disabled="true">Google Play <span class="soon">coming soon</span></span>
+            <a class="btn btn-ghost" href="#how">How it works</a>
           </div>
         </div>
-        <div class="phones" aria-hidden="true">
-          <div class="phone back"><img src="assets/screens/inbox.webp?v=4" alt="" width="662" height="1486"></div>
-          <div class="phone front"><img src="assets/screens/home.webp?v=4" alt="" width="662" height="1486"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="trust" aria-label="Highlights">
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>End-to-end encrypted</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M3 3l18 18"/></svg>No account needed</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>No ads, no tracking</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Android phones and tablets</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Arrives within seconds</li>
-      </ul>
-    </div>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow" style="color:var(--accent)">What it does</span>
-          <h2>Read and answer your phone from anywhere in the room.</h2>
-          <p>AirReply syncs notifications from your Android phone to your other Android phones and tablets, within seconds.</p>
-        </div>
-        <div class="features">
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-            <h3>Notifications on every device</h3>
-            <p>They arrive live on your tablet or second phone, grouped by app and conversation, with photo previews.</p>
-          </div>
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg></div>
-            <h3>Reply from anywhere</h3>
-            <p>Type a reply on your tablet. Your phone sends it through the app it came from, and you see when it's sent.</p>
-          </div>
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-            <h3>End-to-end encrypted</h3>
-            <p>Only your paired devices hold the key. Messages are never stored on a server, and there's no account.</p>
-          </div>
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
-            <h3>Incoming calls <span class="pro">PRO</span></h3>
-            <p>Calls ring on your tablet, with Answer and Decline, so you never miss one when your phone is away.</p>
-          </div>
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
-            <h3>Text and links <span class="pro">PRO</span></h3>
-            <p>Send a note, an address or a link between devices, share from any app, or send your clipboard.</p>
-          </div>
-          <div class="feature">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <h3>Search your history</h3>
-            <p>Every notification stays on your device, so you can find it weeks later, by words, app or device.</p>
-          </div>
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone back"><img src="assets/screens/inbox.webp?v=4" alt="" width="662" height="1486" fetchpriority="low"></div>
+          <div class="phone front"><img src="assets/screens/home.webp?v=4" alt="" width="662" height="1486" fetchpriority="high"></div>
         </div>
       </div>
     </section>
 
-    <section id="safety" class="safety">
+    <div class="trust">
+      <ul class="wrap" aria-label="Highlights">
+        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>End-to-end encrypted</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-user-off"/></svg>No account needed</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>No ads, no tracking</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Android phones and tablets</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Arrives within seconds</li>
+      </ul>
+    </div>
+
+    <section id="features" class="section" aria-labelledby="features-title">
       <div class="wrap">
-        <div class="section-head center">
-          <div class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <span class="eyebrow" style="color:var(--accent)">Private by design</span>
-          <h2 class="statement">We <span class="hl">never store</span> your messages.</h2>
+        <header class="section-head">
+          <p class="eyebrow accent">What it does</p>
+          <h2 id="features-title">Read and answer your phone from anywhere in the room.</h2>
+          <p>AirReply syncs notifications from your Android phone to your other Android phones and tablets, within seconds.</p>
+        </header>
+        <ul class="cards cards-3">
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+            <h3>Notifications on every device</h3>
+            <p>They arrive live on your tablet or second phone, grouped by app and conversation, with photo previews.</p>
+          </li>
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg></span>
+            <h3>Reply from anywhere</h3>
+            <p>Type a reply on your tablet. Your phone sends it through the app it came from, and you see when it's sent.</p>
+          </li>
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <h3>End-to-end encrypted</h3>
+            <p>Only your paired devices hold the key. Messages are never stored on a server, and there's no account.</p>
+          </li>
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg></span>
+            <h3>Incoming calls <span class="pro">PRO</span></h3>
+            <p>Calls ring on your tablet, with Answer and Decline, so you never miss one when your phone is away.</p>
+          </li>
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>
+            <h3>Text and links <span class="pro">PRO</span></h3>
+            <p>Send a note, an address or a link between devices, share from any app, or send your clipboard.</p>
+          </li>
+          <li class="card">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3>Search your history</h3>
+            <p>Every notification stays on your device, so you can find it weeks later, by words, app or device.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="safety" class="section safety" aria-labelledby="safety-title">
+      <div class="wrap">
+        <header class="section-head center">
+          <span class="shield" aria-hidden="true"><svg class="i"><use href="#i-shield-check"/></svg></span>
+          <p class="eyebrow accent">Private by design</p>
+          <h2 id="safety-title" class="statement">We <span class="highlight">never store</span> your messages.</h2>
           <p>Every notification is encrypted on your phone before it leaves. Our server only passes the sealed message to your other device, then forgets it. Nobody in between can read it, not even us.</p>
-        </div>
+        </header>
 
-        <div class="flow" aria-label="How a message travels">
-          <div class="node">
-            <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-            <b>Your phone</b>
+        <ol class="flow" aria-label="How a message travels">
+          <li class="node">
+            <span class="node-icon"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <strong>Your phone</strong>
             <span>Encrypted here</span>
-          </div>
-          <div class="link"><span class="sealed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>sealed</span></div>
-          <div class="node relay">
-            <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></div>
-            <b>AirReply relay</b>
+          </li>
+          <li class="link" aria-hidden="true"><span class="sealed"><svg class="i"><use href="#i-lock"/></svg>sealed</span></li>
+          <li class="node relay">
+            <span class="node-icon"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <strong>AirReply relay</strong>
             <span>Can't read it · keeps nothing</span>
-          </div>
-          <div class="link"><span class="sealed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>sealed</span></div>
-          <div class="node">
-            <div class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 17h2"/></svg></div>
-            <b>Your tablet</b>
+          </li>
+          <li class="link" aria-hidden="true"><span class="sealed"><svg class="i"><use href="#i-lock"/></svg>sealed</span></li>
+          <li class="node">
+            <span class="node-icon"><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg></span>
+            <strong>Your tablet</strong>
             <span>Decrypted here</span>
-          </div>
-        </div>
+          </li>
+        </ol>
 
-        <div class="promises">
-          <div class="promise"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h3>End-to-end encrypted</h3><p>Your two devices agree their own key (X25519). Every message is sealed with AES-256-GCM. Only they hold the key.</p></div></div>
-          <div class="promise"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><h3>Nothing kept on a server</h3><p>Messages are relayed and discarded. One that can't be delivered expires within 24 hours.</p></div></div>
-          <div class="promise"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div><h3>No account, no profile</h3><p>No email, no phone number, no password. Devices pair with a QR code.</p></div></div>
-          <div class="promise"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><h3>Stays on your devices</h3><p>History is encrypted on each device and never backed up to the cloud. No ads, no analytics, no tracking.</p></div></div>
-        </div>
+        <ul class="cards cards-2 promises">
+          <li class="card row">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <div><h3>End-to-end encrypted</h3><p>Your two devices agree their own key (X25519). Every message is sealed with AES-256-GCM. Only they hold the key.</p></div>
+          </li>
+          <li class="card row">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></span>
+            <div><h3>Nothing kept on a server</h3><p>Messages are relayed and discarded. One that can't be delivered expires within 24 hours.</p></div>
+          </li>
+          <li class="card row">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span>
+            <div><h3>No account, no profile</h3><p>No email, no phone number, no password. Devices pair with a QR code.</p></div>
+          </li>
+          <li class="card row">
+            <span class="icon-tile"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div><h3>Stays on your devices</h3><p>History is encrypted on each device and never backed up to the cloud. No ads, no analytics, no tracking.</p></div>
+          </li>
+        </ul>
 
         <p class="fineprint">To connect your devices, our server keeps only what pairing needs: an anonymous ID, a push token and each device's name. Removing a device deletes its pairing, and Settings → Erase everything removes the rest. <a href="privacy.html">Read the privacy policy</a></p>
       </div>
     </section>
 
-    <section class="alt">
+    <section class="section alt" aria-label="Features up close">
       <div class="wrap">
-        <div class="showcase">
-          <div class="shot"><div class="phone"><img src="assets/screens/reply.webp?v=4" alt="A chat in AirReply with a reply marked Sent" width="662" height="1486" loading="lazy"></div></div>
+        <article class="showcase">
+          <div class="shot"><div class="phone"><img src="assets/screens/reply.webp?v=4" alt="A chat in AirReply with a reply marked Sent" width="662" height="1486" loading="lazy" decoding="async"></div></div>
           <div>
-            <span class="eyebrow" style="color:var(--accent)">Reply</span>
+            <p class="eyebrow accent">Reply</p>
             <h3>Answer without picking up your phone.</h3>
             <p>Replies go through the app the message came from, exactly as if you'd typed them on your phone.</p>
             <ul class="ticks">
@@ -153,11 +217,11 @@
               <li>Clear a notification on your phone and it leaves your other devices too</li>
             </ul>
           </div>
-        </div>
-        <div class="showcase flip">
-          <div class="shot"><div class="phone"><img src="assets/screens/pair.webp?v=4" alt="Pairing screen with a QR code and a 6-digit code" width="662" height="1486" loading="lazy"></div></div>
+        </article>
+        <article class="showcase flip">
+          <div class="shot"><div class="phone"><img src="assets/screens/pair.webp?v=4" alt="Pairing screen with a QR code and a 6-digit code" width="662" height="1486" loading="lazy" decoding="async"></div></div>
           <div>
-            <span class="eyebrow" style="color:var(--accent)">Pair</span>
+            <p class="eyebrow accent">Pair</p>
             <h3>Pair in seconds with a QR code.</h3>
             <p>No account to create and no password to remember. Scan the code on your phone from your tablet, or type the six digits.</p>
             <ul class="ticks">
@@ -166,11 +230,11 @@
               <li>A verification code shows both devices are really yours</li>
             </ul>
           </div>
-        </div>
-        <div class="showcase">
-          <div class="shot"><div class="phone"><img src="assets/screens/texts.webp?v=4" alt="Text and links sent between two devices" width="662" height="1486" loading="lazy"></div></div>
+        </article>
+        <article class="showcase">
+          <div class="shot"><div class="phone"><img src="assets/screens/texts.webp?v=4" alt="Text and links sent between two devices" width="662" height="1486" loading="lazy" decoding="async"></div></div>
           <div>
-            <span class="eyebrow" style="color:var(--accent)">Text and links <span class="pro">PRO</span></span>
+            <p class="eyebrow accent">Text and links <span class="pro">PRO</span></p>
             <h3>Send what you just copied to your other device.</h3>
             <p>A Wi-Fi password, an address, a link: send it across, then copy it or open it there.</p>
             <ul class="ticks">
@@ -178,28 +242,28 @@
               <li>Send your clipboard from Quick Settings</li>
             </ul>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <section>
+    <section class="section" aria-labelledby="tablets-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow" style="color:var(--accent)">Made for tablets too</span>
-          <h2>A big screen for everything your phone gets.</h2>
+        <header class="section-head">
+          <p class="eyebrow accent">Made for tablets too</p>
+          <h2 id="tablets-title">A big screen for everything your phone gets.</h2>
           <p>On a tablet AirReply spreads out: your devices, today's counts and the latest messages, side by side.</p>
-        </div>
-        <div class="tablet"><img src="assets/screens/tablet-home.webp?v=4" alt="AirReply home on a tablet, receiving notifications from two phones" width="1600" height="900" loading="lazy"></div>
+        </header>
+        <div class="tablet"><img src="assets/screens/tablet-home.webp?v=4" alt="AirReply home on a tablet, receiving notifications from two phones" width="1600" height="900" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
-    <section id="demo" class="watch">
+    <section id="demo" class="section watch" aria-labelledby="demo-title">
       <div class="wrap">
-        <div class="section-head center">
-          <span class="eyebrow" style="color:var(--accent)">Watch it work</span>
-          <h2>From your phone to your tablet, and back.</h2>
+        <header class="section-head center">
+          <p class="eyebrow accent">Watch it work</p>
+          <h2 id="demo-title">From your phone to your tablet, and back.</h2>
           <p>A real phone and tablet running AirReply: a message arrives on the phone, shows up on the tablet within seconds, and the reply typed there is sent by the phone.</p>
-        </div>
+        </header>
         <div class="player">
           <video controls playsinline preload="none" poster="assets/video/airreply-demo-poster.jpg" width="1920" height="1080">
             <source src="assets/video/airreply-demo.mp4" type="video/mp4">
@@ -209,13 +273,13 @@
       </div>
     </section>
 
-    <section id="how" class="alt">
+    <section id="how" class="section alt" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow" style="color:var(--accent)">How it works</span>
-          <h2>Set up in five minutes.</h2>
+        <header class="section-head">
+          <p class="eyebrow accent">How it works</p>
+          <h2 id="how-title">Set up in five minutes.</h2>
           <p>You need two Android devices running Android 8.0 or later: the phone that gets your notifications, and the tablet or phone where you want to see them.</p>
-        </div>
+        </header>
         <ol class="steps">
           <li><h3>Install on both</h3><p>Install AirReply on your phone and on your tablet or second phone.</p></li>
           <li><h3>Set up your phone</h3><p>Choose "Share my notifications" and allow notification access.</p></li>
@@ -227,43 +291,43 @@
       </div>
     </section>
 
-    <section>
+    <section class="section" aria-labelledby="plans-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow" style="color:var(--accent)">Plans</span>
-          <h2>Free to start. Pro when you want everything.</h2>
-        </div>
+        <header class="section-head">
+          <p class="eyebrow accent">Plans</p>
+          <h2 id="plans-title">Free to start. Pro when you want everything.</h2>
+        </header>
         <div class="plans">
-          <div class="plan">
+          <article class="plan">
             <h3>Free</h3>
-            <p class="sub">For most notifications.</p>
+            <p class="plan-sub">For most notifications.</p>
             <ul class="ticks">
               <li>Every app except chat and social apps</li>
               <li>Notifications shown while AirReply is open</li>
               <li>Replies and notification buttons</li>
               <li>Search and full history</li>
             </ul>
-          </div>
-          <div class="plan pro-plan">
+          </article>
+          <article class="plan plan-pro">
             <h3>AirReply Pro</h3>
-            <p class="sub">A subscription bought on the phone that shares. It covers every device paired with it.</p>
+            <p class="plan-sub">A subscription bought on the phone that shares. It covers every device paired with it.</p>
             <ul class="ticks">
               <li>Chat and social apps, such as messengers</li>
               <li>Alerts on your devices while AirReply is closed</li>
               <li>Incoming call alerts</li>
               <li>Text, links and clipboard sharing</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="alt">
+    <section class="section alt" aria-labelledby="faq-title">
       <div class="wrap faq">
-        <div class="section-head">
-          <span class="eyebrow" style="color:var(--accent)">Questions</span>
-          <h2>Good to know.</h2>
-        </div>
+        <header class="section-head">
+          <p class="eyebrow accent">Questions</p>
+          <h2 id="faq-title">Good to know.</h2>
+        </header>
         <details><summary>Can you read my messages?</summary><p>No. They are encrypted on your phone with a key only your paired devices hold. Our server only passes the encrypted message along and keeps nothing.</p></details>
         <details><summary>Do I need an account?</summary><p>No. Devices pair with a QR code or a 6-digit code.</p></details>
         <details><summary>Does it work with iPhone, Windows or a Mac?</summary><p>Not yet. AirReply is for Android phones and tablets.</p></details>
@@ -273,14 +337,18 @@
     </section>
   </main>
 
-  <footer>
+  <!-- Site footer: keep in step with privacy.html and 404.html -->
+  <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="./"><img src="assets/logo.png" alt="">AirReply</a>
-      <span>Your phone's notifications, on every device.</span>
-      <div class="links">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="" width="30" height="30">AirReply</a>
+      <p class="tagline">Your phone's notifications, on every device.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./#features">Features</a>
+        <a href="./#safety">Security</a>
         <a href="privacy.html">Privacy policy</a>
         <a href="mailto:tejanipriyank7@gmail.com">Contact</a>
-      </div>
+      </nav>
+      <p class="copyright">© 2026 AirReply</p>
     </div>
   </footer>
 </body>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://priyanktejani.github.io/airreply-site/sitemap.xml
