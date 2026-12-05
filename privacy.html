@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirReply Privacy Policy</title>
+  <meta name="description" content="How AirReply handles your data: end-to-end encrypted, messages never stored on a server, no account, no ads, no analytics.">
+  <meta name="theme-color" content="#0B6BCB">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="">AirReply</a>
+      <nav>
+        <a class="hide-sm" href="./#features">Features</a>
+        <a class="hide-sm" href="./#how">How it works</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <span class="eyebrow" style="color:var(--accent)">Privacy policy</span>
+    <h1>AirReply Privacy Policy</h1>
+    <p class="updated">Last updated: 5 December 2026</p>
+
+    <p>AirReply ("the app") is made by an independent developer ("we"). It shows the notifications of your Android phone on your other Android devices and lets you reply from them. This policy explains what data the app handles.</p>
+
+    <h2>The short version</h2>
+    <div class="summary-box">
+      <ul>
+        <li>Your notifications, replies, texts and links are end-to-end encrypted. Only your own paired devices can read them. We cannot.</li>
+        <li>Messages are never stored on our servers. Each one is passed straight to your other device and then discarded.</li>
+        <li>There is no account, no advertising and no analytics.</li>
+      </ul>
+    </div>
+
+    <h2>What stays on your devices</h2>
+    <p>Your notification history, search index, encryption keys and settings are kept only on your devices. History is encrypted on the device, and Android backup is turned off for the app, so none of it is copied to the cloud. Uninstalling the app removes all of it.</p>
+
+    <h2>What passes through our servers</h2>
+    <p>The app uses Google Firebase (Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging), run by Google, as our service provider.</p>
+    <ul>
+      <li><strong>Messages between your devices.</strong> Notifications (including any photo preview), replies, button presses, text and links are encrypted on the sending device with a key that only your two paired devices hold. Our relay forwards the encrypted message to your other device through Firebase Cloud Messaging and keeps no copy. Undelivered messages wait in Firebase Cloud Messaging for up to 24 hours (a reply up to 1 hour) and are then dropped.</li>
+      <li><strong>Pairing.</strong> To pair, each device stores a short-lived pairing session and then a pair record holding an anonymous sign-in ID for each device, each device's public key and name (such as its model), its platform, and a push token so messages can reach it. When you remove a device, the pair record is deleted.</li>
+      <li><strong>Identifiers.</strong> An anonymous Firebase sign-in ID, a Firebase installation ID and a push token, used only to deliver messages to the right device.</li>
+      <li><strong>Server logs.</strong> Google Cloud keeps technical request logs for the relay (including IP addresses) for up to 30 days, for security and troubleshooting. We do not use them to locate or profile you.</li>
+    </ul>
+
+    <h2>AirReply Pro purchases</h2>
+    <p>If you subscribe, Google Play handles payment; we never see your payment details. The app sends the Google Play purchase token to our server, which checks it with Google Play and records your subscription's product and end date (the token itself is stored only as a one-way hash) so every device paired with your phone gets Pro.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Notification access</strong> (on the phone that shares): to read the notifications of the apps you choose to share, and to send the replies and button presses you make on your other devices.</li>
+      <li><strong>Notifications</strong>: to alert you on your devices.</li>
+      <li><strong>Camera</strong>: only to scan the pairing QR code. Images are not saved or sent.</li>
+    </ul>
+
+    <h2>Sharing</h2>
+    <p>We do not sell or share your data with third parties. Google processes data only as our service provider.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Settings → Erase everything ends every pair and deletes your history, keys, settings, sign-in and its server account. Removing a device deletes its pair record from our servers. Uninstalling removes everything on that device.</p>
+
+    <h2>Children</h2>
+    <p>AirReply is not directed at children under 13.</p>
+
+    <h2>Feedback emails</h2>
+    <p>If you use Report a problem or Suggest a feature, your email app sends the message you write, and the device details you choose to include (system version and model), to our support address. We use them only to answer you.</p>
+
+    <h2>Changes</h2>
+    <p>We will post any change to this policy here, with a new date.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:tejanipriyank7@gmail.com">tejanipriyank7@gmail.com</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/logo.png" alt="">AirReply</a>
+      <span>Your phone's notifications, on every device.</span>
+      <div class="links">
+        <a href="./">Home</a>
+        <a href="mailto:tejanipriyank7@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
