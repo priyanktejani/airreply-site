@@ -138,6 +138,11 @@ section.alt .feature { background: var(--raised); border-color: var(--line); }
 .safety .section-head.center p { font-size: 19px; text-wrap: balance; }
 .statement { text-wrap: balance; }
 
+/* demo video */
+.watch { background: radial-gradient(900px 380px at 50% 100%, rgba(11, 107, 203, 0.2), transparent 70%), var(--bg); }
+.player { max-width: 1040px; margin: 0 auto; border-radius: 24px; padding: 10px; background: #1a2230; border: 1px solid #2b3747; box-shadow: var(--shadow); }
+.player video { display: block; width: 100%; height: auto; border-radius: 16px; background: #000; }
+
 /* showcase rows */
 .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 980px; margin: 0 auto; }
 .showcase + .showcase { margin-top: 112px; }
